@@ -121,3 +121,15 @@ def root() -> dict:
         "endpoints": ["/health", "/reset", "/step", "/state"],
         "current_task": TASK_NAME,
     }
+
+
+def main() -> None:
+    """Run the FastAPI app for local and scripted entrypoint execution."""
+    import uvicorn
+
+    port = int(os.getenv("PORT", "7860"))
+    uvicorn.run("server.app:app", host="0.0.0.0", port=port)
+
+
+if __name__ == "__main__":
+    main()
