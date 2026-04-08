@@ -1,0 +1,43 @@
+spec_version: 1
+
+name: ai-agent-failure-detective
+version: "1.0.0"
+description: >
+  An OpenEnv environment that trains AI agents to diagnose
+  failures in other AI agent execution traces.
+  Addresses the #1 unsolved problem in production AI:
+  agents failing silently with no automatic diagnosis.
+
+author: "Mayank Bansal"
+type: text
+
+runtime:
+  type: docker
+
+app:
+  port: 7860
+  health_endpoint: /health
+  reset_endpoint: /reset
+  step_endpoint: /step
+  state_endpoint: /state
+
+tasks:
+  - name: trace_classification
+    difficulty: easy
+    description: "Identify failure type and step from a single broken agent trace"
+    max_steps: 8
+    reward_threshold: 0.6
+
+  - name: root_cause_analysis
+    difficulty: medium
+    description: "Deep root cause analysis of complex multi-pattern failures"
+    max_steps: 8
+    reward_threshold: 0.45
+
+  - name: full_incident_report
+    difficulty: hard
+    description: "Complete production incident report with impact and prevention"
+    max_steps: 8
+    reward_threshold: 0.3
+
+reward_range: [0.0, 1.0]
