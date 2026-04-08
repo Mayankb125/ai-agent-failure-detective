@@ -1,3 +1,14 @@
+---
+title: AI Agent Failure Detective
+emoji: 🔎
+colorFrom: blue
+colorTo: green
+sdk: docker
+app_port: 7860
+license: other
+pinned: false
+---
+
 # AI Agent Failure Detective
 
 Meta PyTorch OpenEnv Hackathon submission project.
